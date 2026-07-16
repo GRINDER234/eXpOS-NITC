@@ -1,0 +1,19 @@
+fdisk
+load --os ../stages/adarsh/os_startup_module.xsm
+load --init ../stages/adarsh/shell.xsm
+load --exec /home/soumya/myexpos/stages/stage_16/bb_sort.xsm
+load --library $HOME/myexpos/expl/library.lib
+load --idle ../stages/stage_14/idle.xsm
+load --int=6 ../stages/adarsh/int6.xsm
+load --int=7 ../stages/adarsh/int7.xsm
+load --int=9 ../stages/adarsh/int9.xsm
+load --int=10 ../stages/adarsh/int10.xsm
+load --int=timer ../stages/adarsh/timer.xsm
+load --int=console ../stages/adarsh/console_interrupt_handler.xsm
+load --module 0 ../stages/adarsh/mod0.xsm
+load --module 1 ../stages/adarsh/mod1.xsm
+load --module 2 ../stages/adarsh/mod2.xsm
+load --module 4 ../stages/adarsh/mod4.xsm
+load --module 5 ../stages/adarsh/scheduler.xsm
+load --module 7 ../stages/adarsh/boot_module.xsm
+load --exhandler ../stages/adarsh/exception.xsm

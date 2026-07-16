@@ -1,0 +1,6 @@
+load --os $HOME/myexpos/stages/stage_13/os_assg.xsm
+load --int=7 $HOME/myexpos/stages/stage_10/write_system_call.xsm
+load --library $HOME/myexpos/stages/stage_11/assg3.lib
+load --idle $HOME/myexpos/stages/stage_13/idle_assg.xsm
+load --module 7 $HOME/myexpos/stages/stage_13/boot_assg.xsm
+load --int=timer $HOME/myexpos/stages/stage_13/timer_scheduler.xsm

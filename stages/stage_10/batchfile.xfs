@@ -1,0 +1,6 @@
+load --os $HOME/myexpos/stages/stage_13/os_startup_code_stage_13.xsm
+load --init $HOME/myexpos/stages/stage_11/numbers.xsm
+load --int=7 $HOME/myexpos/stages/stage_10/write_system_call.xsm
+load --library $HOME/myexpos/stages/stage_11/assg3.lib
+load --idle $HOME/myexpos/stages/stage_13/idle.xsm
+load --module 7 $HOME/myexpos/stages/stage_13/boot_module.xsm

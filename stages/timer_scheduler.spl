@@ -1,0 +1,52 @@
+breakpoint;
+[PROCESS_TABLE+([SYSTEM_STATUS_TABLE+1]*16)+13]=SP;
+SP=[PROCESS_TABLE+([SYSTEM_STATUS_TABLE+1]*16)+11]*512-1;
+backup;
+
+// Obtain the PID of the current executing PROCESS
+alias currentpid R0;
+currentpid = [SYSTEM_STATUS_TABLE + 1];
+
+// Obtain the Process Table entry for the current process
+alias processentry R1;
+processentry = PROCESS_TABLE + currentpid * 16;
+
+// Save the KPTR , UPTR , PTBR and PTLR values in the procesentry of the current process
+[processentry + 12] = SP % 512;
+[processentry + 14] = PTBR;
+[processentry + 15] = PTLR;
+[processentry + 4] = READY;
+
+// Just toggle between the processes as we have only two processes
+alias newPid R2;
+if(currentpid == 0) then
+  newPid = 1;
+else
+  newPid = 0;
+endif;
+
+// restore the SP, PTBR, PTLR values from the Process Table entry for new process
+alias new_process_table R3;
+new_process_table = PROCESS_TABLE + newPid * 16;
+
+// restore kernel context of new process
+SP   = [new_process_table + 11] * 512 + [new_process_table + 12];
+PTBR = [new_process_table + 14];
+PTLR = [new_process_table + 15];
+
+// update PID
+[SYSTEM_STATUS_TABLE + 1] = newPid;
+
+// CREATED case
+if ([new_process_table + 4] == CREATED) then
+    [new_process_table + 4] = RUNNING;
+    SP = [new_process_table + 13];
+    ireturn;
+endif;
+
+// READY case
+[new_process_table + 4] = RUNNING;
+restore;
+SP=[PROCESS_TABLE+([SYSTEM_STATUS_TABLE+1]*16)+13];
+breakpoint;
+ireturn;

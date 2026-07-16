@@ -1,0 +1,55 @@
+alias userSP R0;
+userSP = SP;
+
+[PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 13] = SP;
+SP = [PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 11] * 512 - 1;
+
+[PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 9] = 9;
+
+alias filename R6;
+filename = [[PTBR + 2 * ((userSP - 4) / 512)] * 512 + ((userSP - 4) % 512)];
+
+alias return_address R4;
+
+alias page_table R7;
+page_table = PAGE_TABLE_BASE + 20 * [SYSTEM_STATUS_TABLE + 1];
+alias flag R5;
+alias i R8;
+flag = 0;
+i = 0;
+while(i < MAX_FILE_NUM) do
+  if([INODE_TABLE + i * 16 + 1] == filename) then
+    if([INODE_TABLE + i * 16 + 0] == EXEC) then
+      flag = 1;
+      break;
+    endif;
+  endif;
+endwhile;
+
+
+if(flag == 0) then
+  [[page_table + 2 * ((userSP - 1) / 512)] * 512 + ((userSP - 1) % 512)] = -1;
+  [PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 9] = 0;
+  SP = userSP;
+  ireturn;
+endif;
+
+multipush(R0, R4, R5, R6, R7, R8);
+
+R1 = 3;
+R2 = [SYSTEM_STATUS_TABLE + 1];
+
+call MOD_1;
+multipop(R0, R4, R5, R6, R7, R8);
+
+alias upageno R9;
+upageno = [PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 11];
+[MEMORY_FREE_LIST + upageno] = [MEMORY_FREE_LIST + upageno] + 1;
+
+[SYSTEM_STATUS_TABLE + 2] = [SYSTEM_STATUS_TABLE + 2] - 1;
+
+SP = upageno * 512;
+
+[PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 4] = RUNNING;
+[PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 7] = i;
+

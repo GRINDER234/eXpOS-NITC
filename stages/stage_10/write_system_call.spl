@@ -1,0 +1,50 @@
+// Set the mode flag in the PROCESS TABLE to the required SYSTEM CALL (5 = Write)
+[PROCESS_TABLE + ([SYSTEM_STATUS_TABLE + 1] * 16) + 9] = 5;
+
+// Save user SP
+alias userSP R0;
+userSP = SP;
+
+// Switch stack to kernel stack
+[PROCESS_TABLE + ([SYSTEM_STATUS_TABLE + 1] * 16) + 13] = SP;
+SP = [PROCESS_TABLE + ([SYSTEM_STATUS_TABLE + 1] * 16) + 11] * 512 - 1;
+
+// ---------- Get file descriptor ----------
+alias physicalPageNum R1;
+alias offset R2;
+alias fdAddr R3;
+alias fileDescriptor R4;
+
+physicalPageNum = [PTBR + 2 * ((userSP - 4) / 512)];
+offset = (userSP - 4) % 512;
+fdAddr = (physicalPageNum * 512) + offset;
+fileDescriptor = [fdAddr];
+
+// ---------- If fd != -2, return error ----------
+if (fileDescriptor != -2)
+then
+    alias retAddr R5;
+    retAddr = ([PTBR + 2 * ((userSP - 1) / 512)] * 512) + ((userSP - 1) % 512);
+    [retAddr] = -1;
+else
+    // ---------- Get value to print ----------
+    physicalPageNum = [PTBR + 2 * ((userSP - 3)/512)];
+    offset = (userSP - 3) % 512;
+
+    alias word R5;
+    word = [(physicalPageNum * 512) + offset];
+
+    print word;
+    // ---------- Set return value = -1 ----------
+    alias retAddr R7;
+    retAddr = ([PTBR + 2 * ((userSP - 1) / 512)] * 512) + ((userSP - 1) % 512);
+    [retAddr] = -1;
+endif;
+
+// Restore user stack
+SP = userSP;
+
+// Reset mode flag
+[PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 9] = 0;
+
+ireturn;

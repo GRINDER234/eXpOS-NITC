@@ -1,0 +1,51 @@
+alias pid R0;
+pid = [SYSTEM_STATUS_TABLE + 1];
+
+multipush(BP);
+
+alias process_entry R1;
+process_entry = PROCESS_TABLE + pid * 16;
+
+[process_entry + 12] = SP % 512;
+[process_entry + 14] = PTBR;
+[process_entry + 15] = PTLR;
+
+R2 = pid + 1;
+alias state R3;
+alias newpid R4;
+newpid = -1;
+while(R2 < 16) do
+  state = [PROCESS_TABLE + R2 * 16 + 4];
+  if(state == CREATED || state == READY) then
+    newpid = R2;
+    break;
+  endif;
+  R2 = R2 + 1;
+endwhile;
+
+if(newpid == -1) then
+  newpid = 0;
+endif;
+
+alias upageno R5;
+alias kptr R6;
+upageno = [PROCESS_TABLE + newpid * 16 + 11];
+kptr = [PROCESS_TABLE + newpid * 16 + 12];
+SP = upageno * 512 + kptr;
+
+PTBR = [PROCESS_TABLE + newpid * 16 + 14];
+PTLR = [PROCESS_TABLE + newpid * 16 + 15];
+
+[SYSTEM_STATUS_TABLE + 1] = newpid;
+
+if([PROCESS_TABLE + newpid * 16 + 4] == CREATED) then
+   SP = [PROCESS_TABLE + newpid * 16 + 13];
+   [PROCESS_TABLE + newpid * 16 + 4] = RUNNING;
+   [PROCESS_TABLE + newpid * 16 + 9] = 0;
+   ireturn;
+endif;
+
+[PROCESS_TABLE + newpid * 16 + 4] = RUNNING;
+
+multipop(BP);
+return;

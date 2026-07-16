@@ -1,0 +1,6 @@
+# Ignore compiled binaries
+*.xsm
+*.out
+
+# Ignore system files
+.DS_Store

@@ -1,0 +1,22 @@
+alias counter R0;
+alias count R1;
+
+counter = 2;
+count = 0;
+while(counter <= 20) do
+ alias i R2;
+ alias j R3;
+ j = 1;
+ i = 2;
+ while(i < counter) do
+  if(counter % i == 0) then
+    j = 0;
+  endif;
+  i = i + 1;
+ endwhile;
+
+ if(j == 1) then
+  print counter;
+ endif;
+ counter = counter + 1;
+endwhile;

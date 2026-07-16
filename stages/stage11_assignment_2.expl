@@ -1,0 +1,23 @@
+type
+Student {
+    str name;
+    int marks;
+}
+endtype
+int main()
+{
+decl
+   Student stud;
+   int temp1,val;
+enddecl
+begin
+   val = initialize();
+   stud = alloc();
+   stud.name = "John";
+   stud.marks = 89;
+   breakpoint;
+   temp1 = exposcall("Write", -2, stud.name);
+   temp1 = exposcall("Write", -2, stud.marks);
+   return 0;
+end
+}

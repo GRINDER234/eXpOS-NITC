@@ -1,0 +1,18 @@
+int main() {
+    decl
+        int temp;
+        str m;
+        str fileName;
+        int l;
+    enddecl
+    begin
+        m = "Enter : ";
+        temp = exposcall("Write", -2, m);
+        temp = exposcall("Read", -1, fileName);
+        temp = exposcall("Exec", fileName);
+        temp = exposcall("Write", -2, "hello");
+        l = 2;
+        temp = exposcall("Write", -2, l);
+        return 0;
+    end
+}

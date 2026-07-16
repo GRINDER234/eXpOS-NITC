@@ -1,0 +1,24 @@
+load --os $HOME/myexpos/stages/stage_22/os_startup.xsm
+load --init $HOME/myexpos/stages/stage_21/shell_2.xsm
+load --idle $HOME/myexpos/stages/stage_22/idle.xsm
+load --int=10 $HOME/myexpos/stages/stage_22/exit.xsm
+load --int=11 $HOME/myexpos/stages/stage_22/interrupt_11.xsm
+load --int=13 $HOME/myexpos/stages/stage_22/interrupt_13.xsm
+load --int=14 $HOME/myexpos/stages/stage_22/interrupt_14.xsm
+load --int=15 $HOME/myexpos/stages/stage_23/interrupt_15.xsm
+load --int=9 $HOME/myexpos/stages/stage_22/interrupt_9.xsm
+load --int=8 $HOME/myexpos/stages/stage_22/fork_updated.xsm
+load --exhandler $HOME/myexpos/stages/stage_22/exhandler.xsm
+load --int=7 $HOME/myexpos/stages/stage_22/interrupt_7.xsm
+load --int=6 $HOME/myexpos/stages/stage_22/interrupt_6.xsm
+load --int=4 $HOME/myexpos/stages/stage_23/interrupt_4.xsm
+load --int=disk $HOME/myexpos/stages/stage_22/interrupt_2.xsm
+load --int=console $HOME/myexpos/stages/stage_22/console_interrupt.xsm
+load --module 5 $HOME/myexpos/stages/stage_22/scheduler.xsm
+load --module 7 $HOME/myexpos/stages/stage_23/boot_module.xsm
+load --module 1 $HOME/myexpos/stages/stage_22/process_manager.xsm
+load --module 0 $HOME/myexpos/stages/stage_23/resource_manager.xsm
+load --module 2 $HOME/myexpos/stages/stage_22/module_2.xsm
+load --module 4 $HOME/myexpos/stages/stage_23/device_maanager_MOD_4.xsm
+load --int=timer $HOME/myexpos/stages/stage_22/timer.xsm
+load --library $HOME/myexpos/expl/library.lib

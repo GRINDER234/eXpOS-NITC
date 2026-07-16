@@ -1,0 +1,27 @@
+//Loading the INIT program
+loadi(65,7);
+loadi(66,8);
+
+//Loading the INT 10 module
+loadi(22,35);
+loadi(23,36);
+
+//Loading the EXCEPTION HANDLER routine
+loadi(2,15);
+loadi(3,16);
+
+//Setting up of PROCESS_TABLE for the application prograam
+PTBR = PAGE_TABLE_BASE;
+PTLR = 9;
+
+[PTBR + 4*2] = 65;
+[PTBR + 4*2 + 1] = "0100";
+[PTBR + 5*2] = 66;
+[PTBR + 5*2 + 1] = "0100";
+[PTBR + 8*2] = 76;
+[PTBR + 8*2 + 1] = "0110";
+
+//Set the SP pointer to the first instruction of the program
+[76 * 512] = 2048;
+SP = 8 * 512;
+ireturn;
